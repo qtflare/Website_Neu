@@ -8,7 +8,7 @@
 
 - name: Beterror
   file: beterror
-  alt: Ruined city with a burning skyscraper under a red sky, a lone figure standing in front
+  alt: Collage, ruined city with a skyscraper under a red sky, a lone figure standing in front
   widths: [500, 1000, 1600]
   width: 1600
   height: 1600
@@ -46,7 +46,7 @@
 
 - name: GlobaLE
   file: globale
-  alt: Festival poster with a container ship sliding down a waterfall and a film strip in the sky
+  alt: Festival poster with a container ship coming towards the viewer and a plane pulling film strip through the sky
   widths: [500, 1000, 1600]
   width: 1600
   height: 2265

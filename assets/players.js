@@ -8,7 +8,7 @@ document.querySelectorAll('.play').forEach((button) => {
     player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
     player.referrerPolicy = 'strict-origin-when-cross-origin';
     player.src = button.dataset.player;
-    button.replaceWith(player);
+    button.closest('.overlay').replaceWith(player);
     player.focus();
   });
 });

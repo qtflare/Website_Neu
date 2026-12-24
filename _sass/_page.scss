@@ -1,0 +1,27 @@
+/* Text pages such as the privacy policy */
+.textpage {
+    max-width: 44rem;
+    margin: auto;
+    padding: 3rem 1.5rem;
+    color: var(--clr_titlefont);
+    text-align: left;
+
+    h2 {
+        margin: 2.5rem 0 0.75rem;
+        font-size: 1.4rem;
+    }
+
+    a:not(.button) {
+        color: var(--clr_titlefont);
+        text-decoration: underline;
+        overflow-wrap: anywhere;
+    }
+
+    li {
+        margin-bottom: 0.4rem;
+    }
+
+    .button {
+        margin-top: 1.5rem;
+    }
+}

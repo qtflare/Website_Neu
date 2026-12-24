@@ -37,24 +37,39 @@
         }
     }
 
-    /* The button covers the whole picture */
-    .play {
-        position: absolute;
-        top: 0;
-        left: 0;
+    .overlay, .play {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
+        color: var(--clr_titlefont);
+    }
+
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
         width: 100%;
         height: 100%;
+        background-color: rgba(10, 10, 10, .2);
+    }
+
+    .play {
         padding: 0;
         border: 0;
-        background-color: rgba(10, 10, 10, .2);
-        color: var(--clr_titlefont);
+        background: none;
         font: inherit;
         cursor: pointer;
-        transition: background-color 250ms ease;
+
+        /* Makes the whole picture clickable */
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
 
         /* Circle with a triangle */
         &::before {
@@ -72,6 +87,11 @@
         }
 
         &:focus-visible {
+            outline: none;
+        }
+
+        &:focus-visible::after {
+            outline: 3px solid var(--clr_mint);
             outline-offset: -3px;
         }
     }
@@ -115,5 +135,15 @@
         background-color: rgba(10, 10, 10, .75);
         font-size: 0.75rem;
         line-height: 1.35;
+        pointer-events: none;
+
+        a {
+            position: relative;
+            z-index: 1;
+            color: inherit;
+            text-decoration: underline;
+            white-space: nowrap;
+            pointer-events: auto;
+        }
     }
 }

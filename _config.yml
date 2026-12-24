@@ -3,6 +3,8 @@
 title: Karl Rollwagen
 # Subtitle
 subtitle: Graphics & audio engineering
+# Contact address shown in the About section
+email: media@karlrollwagen.com
 
 
 # _____Parameters affecting meta section / SEO stuff
@@ -10,7 +12,7 @@ subtitle: Graphics & audio engineering
 # Keywords of the Site
 site-keywords: graphics, illustrations, art, audio engineering, recording, media, leipzig
 # Description of the Site
-description: Graphic & audio engineering services such as illustrations, artworks, recordings, mixes or sounddesigns tailored to your wishes.
+description: "Portfolio of Karl Rollwagen: illustrations, artworks, recordings, mixes and sound design."
 
 
 
