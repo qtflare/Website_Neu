@@ -23,7 +23,7 @@ ARTWORKS = {
     "beterror": "Originals/beterror.png",
     "ultrafiesta": "Originals/ultrafiesta.png",
     "birds": "Originals/Birds.png",
-    "epnw": "epnw_thump.jpg",  # no larger original available
+    "epnw": "Originals/epnw.jpg",
     "globale": "Originals/globale.png",
     "satellites": "Originals/Satellites.png",
 }

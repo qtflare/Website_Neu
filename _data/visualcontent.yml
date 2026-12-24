@@ -38,11 +38,11 @@
 - name: Epnw
   file: epnw
   alt: Angular black and red line lettering on a blue, white and red textured background
-  widths: [500]
-  width: 500
-  height: 500
-  full_width: 500
-  full_height: 500
+  widths: [500, 1000, 1600]
+  width: 1600
+  height: 1600
+  full_width: 2000
+  full_height: 2000
 
 - name: GlobaLE
   file: globale
