@@ -1,123 +1,119 @@
 #audible {
-        background-color: var(--clr_slate) !important;
+    background-color: var(--clr_slate) !important;
 
-	hr {
-		color: var(--clr_mainfont);
-		width: 80%;
-		margin-top: 1rem;
-		margin-bottom: 1rem;
-	}
-
-	.externallink {
-		font-size: large;
-		font-weight: bold;
-	}
-
-	p {
-		margin: 0px;
-	}
-	.columns {
-		display: block;
-		flex-wrap: nowrap;
-		height: 100%;
-		width:100%;
-	}
-
-	.column {
-		height: 100%;
-	}
-
-.yt_column {
-	max-height: 90%;
-}
-
-
-	// .bc_column {
-	// 	flex-basis: 0;
-	// 	flex-grow: 1;
-	// 	flex-shrink: 1;
-	// }
-	.box {
-		height: auto;
-		width: fit-content;
-		margin: auto;
-		padding: var(--midboxpadding);
-	}
-
-	.bc_box {
-		width:min-content;
-	}
-
-	@media screen and (min-width: 1100px), print {
-		.columns {
-		display: flex;
-		}
-
-		.yt_column {
-			flex: none;
-			width: 66.6666%;
-		}
-	}
-
-/* YT Container */
-    .video-container {
-        position: relative;
-        overflow: hidden;
+    .cards {
+        --gap: 1.5rem; /* same as the side padding of .hero-body */
+        display: grid;
+        gap: var(--gap);
         width: 100%;
-        border-radius: 3px;
+        margin: auto;
+
+        /* Second column is sized so that the 16:9 photo and the square cover get the same height */
+        @media screen and (min-width: 700px) {
+            grid-template-columns: minmax(0, 1fr) calc((100% - var(--gap) - 4 * var(--slimboxpadding)) * 0.36 + 2 * var(--slimboxpadding));
+        }
     }
 
-    .video-container iframe {
+    .box {
+        margin: 0;
+        text-align: center;
+    }
+
+    .media {
+        position: relative;
+        overflow: hidden;
+        border-radius: calc(var(--roundcards) / 2);
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 500ms ease-in-out;
+        }
+
+        &:hover img {
+            transform: scale(1.05);
+            transition: transform 150ms ease-out;
+        }
+    }
+
+    /* The button covers the whole picture */
+    .play {
         position: absolute;
         top: 0;
         left: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
         width: 100%;
-        height:100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background-color: rgba(10, 10, 10, .2);
+        color: var(--clr_titlefont);
+        font: inherit;
+        cursor: pointer;
+        transition: background-color 250ms ease;
+
+        /* Circle with a triangle */
+        &::before {
+            content: "";
+            width: 4.5rem;
+            height: 4.5rem;
+            border: 2px solid var(--clr_titlefont);
+            border-radius: 50%;
+            background: rgba(10, 10, 10, .75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 60% no-repeat;
+            transition: background-color 250ms ease;
+        }
+
+        &:hover::before {
+            background-color: var(--clr_teal);
+        }
+
+        &:focus-visible {
+            outline-offset: -3px;
+        }
     }
 
-    .video-container::after {
-        display: block;
-        content: "";
-        padding-top: 56.25%;
+    .play-label {
+        margin-top: 0.75rem;
+        padding: 0.1rem 0.9rem;
+        border-radius: 100vmax;
+        background-color: rgba(10, 10, 10, .75);
+        font-weight: 500;
+        text-transform: uppercase;
     }
 
-/* Bandcamp Container */
+    .player {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
 
-.bandcamp-container {
-	display: flex;
-	width: 100%;
-	height: 100%;
-	flex-direction: column;
-	overflow: hidden;
-}
+    .player-slim {
+        height: 120px;
+    }
 
-.bc_iframe {
-	flex-grow: 1;
-	border: none;
-	margin: 0;
-	padding: 0; 
-}
-    // .bandcamp-container {
-    //     position: relative;
-    //     overflow: hidden;
-    //     width: 100%;
-    //     border-radius: 3px;
+    .text {
+        padding: 0.75rem;
+    }
 
-    // }
+    p {
+        margin: 0;
+    }
 
-    // .bandcamp-container iframe {
-	// 	position: absolute;
-	// 	width: 100%;
-	// 	height: 100%;
-	// 	top: 0;
-	// 	left: 0;
-      
-    // }
-    // .bandcamp-container::after {
-	// 	position: relative;
-    //     display: block;
-    //     content: "";
-    //     padding-top: 134.2857%;
-    // }
-
+    .play-note {
+        width: 90%;
+        max-width: 17rem;
+        margin-top: 0.5rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: var(--roundcards);
+        background-color: rgba(10, 10, 10, .75);
+        font-size: 0.75rem;
+        line-height: 1.35;
+    }
 }

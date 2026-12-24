@@ -1,102 +1,23 @@
-<section class="hero"  id="visual">
+<section class="hero" id="visual" aria-label="Visual works">
   <div class="hero-body">
 
     <div class="columns">
-        {% for post in site.data.visualcontent %}
-        <figure class="box">
-            <div class="imgcontainer">
-              <picture class="modaltrigger" id="{{post.name}}_fullimage" data-target="{{post.name}}" alt="Small preview of the {{post.name}} image">
-                <source srcset="{{post.thump}}.webp" type="image/webp">
-                <source srcset="{{post.thump}}.jpg" type="image/jpeg">
-                <img src="{{post.thump}}.jpg">
-            </picture>
-              </picture>
-            <img >
-            </div>
-            <figcaption>
-              {% if post.description %}
-              <p>{{ post.description }}</p>
-              {% endif %}
-              {% if post.link %}
-              <a class="imgref" href="{{post.link}}" target="_blank" rel="noreferrer noopener">{{ post.link | truncate: 80 }}</a>
-              {% endif %}
-          </figcaption>
-        </figure>
-        {% endfor %}
-      </div>
-
-  </div>
-</section>
-
-<!-- <section class="hero"  id="visual">
-  <div class="hero-body">
-
-    <div class="columns">
-
-      <div class='column'>
-        {% for post in site.data.visualcontent %}
-        {% if forloop.index < 3 %}
-        <figure class="box">
-            <div class="imgcontainer">
-            <img class="modaltrigger" id="{{post.name}}_fullimage" data-target="{{post.name}}" src="{{post.image}}" alt="Full-size Image">
-            </div>
-            <figcaption>
-              {% if post.description %}
-              <p>{{ post.description }}</p>
-              {% endif %}
-              {% if post.link %}
-              <a class="imgref" href="{{post.link}}" target="_blank" rel="noreferrer noopener">{{ post.link | truncate: 80 }}</a>
-              {% endif %}
-          </figcaption>
-        </figure>
+      {% for post in site.data.visualcontent %}
+      <figure class="box" style="--img-width: {{ post.width }}px">
+        <button class="modaltrigger imgcontainer" type="button" data-target="modal-{{ post.file }}" aria-haspopup="dialog" aria-label="Enlarge {{ post.name }}: {{ post.alt | escape }}">
+          <picture>
+            <source type="image/webp" sizes="(min-width: 1000px) 33vw, (min-width: 680px) 50vw, 100vw" srcset="{% for w in post.widths %}{{ site.baseurl }}/assets/images/{{ post.file }}_{{ w }}.webp {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}">
+            <img src="{{ site.baseurl }}/assets/images/{{ post.file }}_thump.jpg" width="{{ post.width }}" height="{{ post.height }}" alt="{{ post.alt | escape }}" loading="lazy">
+          </picture>
+        </button>
+        {% if post.description %}
+        <figcaption>
+          <p>{{ post.description }}</p>
+        </figcaption>
         {% endif %}
-        {% endfor %}
-      </div>
-
-      <div class='column'>
-        {% for post in site.data.visualcontent %}
-        {% if forloop.index > 2%}
-        {% if forloop.index < 5%}
-        <figure class="box">
-          <div class="imgcontainer">
-            <img class="modaltrigger" id="{{post.name}}_fullimage" data-target="{{post.name}}" src="{{post.image}}" alt="Full-size Image">
-          </div>
-          <figcaption>
-            {% if post.description %}
-            <p>{{ post.description }}</p>
-            {% endif %}
-            {% if post.link %}
-            <a class="imgref" href="{{post.link}}" target="_blank" rel="noreferrer noopener">{{ post.link | truncate: 80 }}</a>
-            {% endif %}
-          </figcaption>
-        </figure>
-        {% endif %}
-        {% endif %}
-        {% endfor %}
-      </div>
-
-  <!-- Column 3
-      <div class='column'>
-        {% for post in site.data.visualcontent %}
-        {% if forloop.index > 4 %}
-        <figure class="box">
-          <div class="imgcontainer">
-            <img class="modaltrigger" id="{{post.name}}_fullimage" data-target="{{post.name}}" src="{{post.image}}" alt="Full-size Image">
-          </div>
-          <figcaption>
-            {% if post.description %}
-            <p>{{ post.description }}</p>
-            {% endif %}
-            {% if post.link %}
-            <a class="imgref" href="{{post.link}}" target="_blank" rel="noreferrer noopener">{{ post.link | truncate: 80 }}</a>
-            {% endif %}
-          </figcaption>
-        </figure>
-        {% endif %}
-        {% endfor %}
-      </div>
-
+      </figure>
+      {% endfor %}
     </div>
 
   </div>
-</section> -->
+</section>

@@ -1,22 +1,40 @@
-<section class="hero" id="audible">
+<section class="hero" id="audible" aria-label="Audible works">
   <div class="hero-body">
 
-    <div class="columns">
+    <div class="cards">
 
-      <div class="column">
-
-        <div class="box">
+      <article class="box">
+        <div class="media">
+          <img src="{{ site.baseurl }}/assets/images/trio_kleist_1000.webp" srcset="{{ site.baseurl }}/assets/images/trio_kleist_500.webp 500w, {{ site.baseurl }}/assets/images/trio_kleist_1000.webp 1000w, {{ site.baseurl }}/assets/images/trio_kleist_1600.webp 1600w, {{ site.baseurl }}/assets/images/trio_kleist_1917.webp 1917w" sizes="(min-width: 700px) 62vw, 100vw" width="1600" height="900" alt="Trio Kleist performing with viola, grand piano and voice in a historic hall" loading="lazy">
+          <button class="play" type="button" data-player="https://www.youtube-nocookie.com/embed/yNFLAAg0lp0?autoplay=1" data-player-class="player" data-player-title="YouTube video: Trio Kleist">
+            <span class="play-label">Play video</span>
+            <span class="play-note">Pressing play loads content from YouTube, which may set cookies.</span>
+          </button>
+        </div>
+        <div class="text">
           <p>
-          Some links to audible works of mine. <br> I might some day directly embed those players, but I'd need to include a cookie banner on this page to do this <br> & can't be bothered to write this code right now...so you'll have to click those links yourself. :) <hr>
-          <a href="https://www.youtube.com/embed/yNFLAAg0lp0?si=II_X5mXKlYijAYRX" class="externallink">
-          Recording & mixing for Trio Kleist</a><br>consisting of Johanna Brault, Benjamin Beck & Sébastien Joly.<br>Video by <a href="https://www.piyproductions.com/" target="_blank" rel="noreferrer noopener">PIY Productions</a>
-            <hr>
-          <a href="https://mjutclub.bandcamp.com/track/sdk-e-a-p" class="externallink">A trap influenced cautionary tale.</a>
-          <br>Released on <a href="https://mjutclub.bandcamp.com/album/surroundings-2">Mjut Surroundings 2</a>
+            <strong>Recording &amp; mixing for Trio Kleist</strong><br>
+            consisting of Johanna Brault, Benjamin Beck &amp; Sébastien Joly.<br>
+            Video by <a href="https://www.piyproductions.com/" target="_blank" rel="noreferrer noopener">PIY Productions</a>
           </p>
         </div>
+      </article>
 
-      </div>
+      <article class="box">
+        <div class="media">
+          <img src="{{ site.baseurl }}/assets/images/mjut_surroundings_2_1000.webp" srcset="{{ site.baseurl }}/assets/images/mjut_surroundings_2_500.webp 500w, {{ site.baseurl }}/assets/images/mjut_surroundings_2_1000.webp 1000w, {{ site.baseurl }}/assets/images/mjut_surroundings_2_1200.webp 1200w" sizes="(min-width: 700px) 35vw, 100vw" width="1200" height="1200" alt="Album cover of Mjut Surroundings 2" loading="lazy">
+          <button class="play" type="button" data-player="https://bandcamp.com/EmbeddedPlayer/album=485367123/size=large/bgcol=ffffff/linkcol=007c80/tracklist=false/artwork=small/track=3639964448/" data-player-class="player player-slim" data-player-title="Bandcamp player: track from Mjut Surroundings 2">
+            <span class="play-label">Play track</span>
+            <span class="play-note">Pressing play loads content from Bandcamp, which may set cookies.</span>
+          </button>
+        </div>
+        <div class="text">
+          <p>
+            <strong>A trap influenced cautionary tale.</strong><br>
+            Released on <a href="https://mjutclub.bandcamp.com/album/surroundings-2" target="_blank" rel="noreferrer noopener">Mjut Surroundings 2</a>
+          </p>
+        </div>
+      </article>
 
     </div>
 
