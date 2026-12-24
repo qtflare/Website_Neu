@@ -1,36 +1,65 @@
-# Add webms to improve loading speed & compatibility
+# One entry per artwork in the gallery.
+#
+# file:    name of the images in assets/images, created by tools/resize_images.py
+# alt:     short description of the picture for screen readers and search engines
+# widths:  available preview widths (the script prints them)
+# width / height:            size of the largest preview, in pixels
+# full_width / full_height:  size of the popup image, in pixels
 
 - name: Beterror
-  thump: /assets/images/beterror_thump
-  image: /assets/images/beterror_full.png
+  file: beterror
+  alt: Collage, ruined city with a skyscraper under a red sky, a lone figure standing in front
+  widths: [500, 1000, 1600]
+  width: 1600
+  height: 1600
+  full_width: 2400
+  full_height: 2400
   description: Cover for <a href="https://crach.bandcamp.com/album/remnants-of-the-past">Beterror - Remnants Of The Past EP</a>
 
 - name: Ultrafiesta
-  thump: /assets/images/ultrafiesta_thump
-  image: /assets/images/ultrafiesta_full.png
-  description:
-  link:
+  file: ultrafiesta
+  alt: Party poster with a pink cat DJ between two large speakers and a crowd of pink cats
+  widths: [500, 1000, 1384]
+  width: 1384
+  height: 1960
+  full_width: 1384
+  full_height: 1960
 
 - name: Birds
-  thump: /assets/images/birds_thump
-  image: /assets/images/birds_full.png
+  file: birds
+  alt: A drone lowers a worm on a string to three hungry chicks in a nest
+  widths: [500, 1000, 1102]
+  width: 1102
+  height: 1578
+  full_width: 1102
+  full_height: 1578
   description: Illustration for <a href="https://www.vr-elibrary.de/toc/inde/9/4">INDES 4/2020&#58; Ökologismus</a>
-  link: 
 
 - name: Epnw
-  thump: /assets/images/epnw_thump
-  image: /assets/images/epnw_thump.jpg
-  description:
-  link:
-    
+  file: epnw
+  alt: Angular black and red line lettering on a blue, white and red textured background
+  widths: [500, 1000, 1600]
+  width: 1600
+  height: 1600
+  full_width: 2000
+  full_height: 2000
+
 - name: GlobaLE
-  thump: /assets/images/globale_thump
-  image: /assets/images/globale_full.png
+  file: globale
+  alt: Festival poster with a container ship coming towards the viewer and a plane pulling film strip through the sky
+  widths: [500, 1000, 1600]
+  width: 1600
+  height: 2265
+  full_width: 1695
+  full_height: 2399
   description: Bill for the Leipzig film festival <a href="https://www.globale-leipzig.de">GlobaLE</a>
-  link: 
-    
+
 - name: Satellites
-  thump: /assets/images/satellites_thump
-  image: /assets/images/satellites_full.png
+  file: satellites
+  alt: A satellite with large solar panels in front of a dark cloud above a forest
+  widths: [500, 1000, 1600]
+  width: 1600
+  height: 1247
+  full_width: 2400
+  full_height: 1870
   description: One more Illustration for <a href="https://www.vr-elibrary.de/toc/inde/9/4">INDES 4/2020&#58; Ökologismus</a>
-  link: 

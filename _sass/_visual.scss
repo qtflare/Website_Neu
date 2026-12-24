@@ -1,141 +1,113 @@
 #visual {
     background-color: var(--clr_midgrey) !important;
 
-.columns {
-    display: block;
-    column-count: 3;
-    column-width: 300px;
-    margin: 0px;
-}
-
-.box {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    max-width: fit-content;
-    margin-left: auto;
-    margin-right: auto;
-
-    &:is(:first-child) {
-        margin-top: 0px;
+    .columns {
+        display: block;
+        column-count: 3;
+        column-width: 300px;
+        margin: 0;
     }
 
-    &:not(:last-child){
-        margin-bottom: auto;
+    /* Fill the column, but never stretch an image beyond its real size (--img-width is set in visual.html) */
+    .box {
+        width: 100%;
+        max-width: calc(var(--img-width) + 2 * var(--slimboxpadding));
+        margin: 0 auto 1.5rem;
+        overflow: hidden;
+        break-inside: avoid;
     }
 
+    .imgcontainer {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        border-radius: calc(var(--roundcards) / 2);
+        overflow: hidden;
+        cursor: pointer;
 
-    & > * {
-        transform: none;
+        &:focus-visible {
+            outline-offset: -3px;
+        }
     }
-}
 
-.imgcontainer {
-display: flex;
-position: relative;
-top: 0;
-left: 0;
-width: 100%;
-height: auto;
-border-radius: calc(var(--roundcards)/2);
-overflow: hidden;
-}
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: transform 500ms ease-in-out;
 
-picture {
-    display: flex;
-    position: relative;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: auto;
-    cursor: pointer;
-    box-sizing: border-box;
-    transition: transform 500ms ease-in-out;
-
-    &:hover {
+        &:hover {
             transform: scale(1.05);
             transition: transform 150ms ease-out;
-
         }
-}
-
-
-figcaption {
-    margin: 0.25em;
-    max-width: 100%;
-    position: relative;
-    word-wrap:break-word;
-    text-align: center;
-
-    p, a {
-    margin: 0;
-    }
-
-    &:empty {
-        margin:0;
-    }
-
-}
-
-}
-
-#modals {
- display: block;
-
-   .modal {
-     display: none;
-    overflow: hidden;
-     position: fixed; 
-    z-index: 40;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    top: 0;
-    align-items: center;
-    flex-direction: column;
-    justify-content: center;
-   }
-
-
-.modal-background {
-background-color: rgba(10,10,10,.86);
-bottom: 0;
-left: 0;
-position: absolute;
-right: 0;
-top: 0;
-}
-
-img {
-    width: auto;            /* Ensures the image doesn't exceed the container's width */
-    max-height: 90vh;       /* Maintains the image's aspect ratio */
-    border-radius: 6px;
-}
-
-.box {
-    padding: 0.25rem;
-    position: relative;
-    display: flex;
-}
-
-.formal {
-    display: block;
-    text-align: left;
-    padding: 1.25rem;
-    font-size: 1em;
-    margin:auto;
-    max-width: 800px;
-
-    h1 {
-        color: black;
-        width: 100%;
-        margin: auto;
-        padding-bottom: 0.75rem;
-        text-align: center;
-        text-decoration: underline;
     }
 }
+
+/* Popups */
+.modal {
+    max-width: 95vw;
+    max-height: 95vh;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+
+    &::backdrop {
+        background-color: rgba(10, 10, 10, .86);
+    }
+
+    img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 90vw;
+        max-height: 90vh;
+        border-radius: var(--roundcards);
+        cursor: pointer;
+    }
+
+    .smallprint {
+        font-size: smaller;
+    }
+
+    .formal {
+        max-width: 50rem;
+        max-height: 90vh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: var(--midboxpadding);
+        text-align: left;
+
+        h2 {
+            margin: 0;
+            padding-bottom: 0.75rem;
+            color: black;
+            text-align: center;
+            text-decoration: underline;
+        }
+    }
+}
+
+.modal-close {
+    position: fixed;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 1;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--clr_titlefont);
+    border-radius: 50%;
+    background-color: rgba(10, 10, 10, .86);
+    color: var(--clr_titlefont);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--clr_titlefont);
+        color: #0a0a0a;
+    }
 }

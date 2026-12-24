@@ -3,20 +3,22 @@ layout: compress
 ---
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 {% include head.html %}
 
   <body onload="document.getElementById('herobanner').style.opacity = '1';">
-    {% include landing.html %}
-    {% include visual.html %}
-    {% include audible.html %}
-    {% include about.html %}
+    <main>
+      {% include landing.html %}
+      {% include visual.html %}
+      {% include audible.html %}
+      {% include about.html %}
+    </main>
     {% include modals.html %}
-    <script src="assets/modals.js">
-    </script>
-    <script src="assets/movement.js">
-    </script>
-    
+    <script src="{{ site.baseurl }}/assets/modals.js"></script>
+    <script src="{{ site.baseurl }}/assets/players.js"></script>
+    <script src="{{ site.baseurl }}/assets/contact.js"></script>
+    <script src="{{ site.baseurl }}/assets/scroll.js"></script>
+    <script src="{{ site.baseurl }}/assets/movement.js"></script>
   </body>
 
 </html>

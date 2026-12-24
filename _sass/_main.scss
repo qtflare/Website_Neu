@@ -11,6 +11,7 @@
     --clr_mainfont: var(--clr_slate);
     --clr_titlefont: #FFFFFF;
     --clr_midgrey: #393D47; /* Anthracite */
+    --clr_lightgrey: #B5BAC4;
     --clr_slate: #26282A;
     --clr_teal: #007C80;
     --clr_mint: #429e9d;
@@ -164,6 +165,7 @@ cursor: pointer;
 
 border: 1px solid var(--clr_titlefont);
 color: var(--clr_titlefont);
+font-family: inherit;
 border-radius: 100vmax;
 padding-left: calc(1em + .25em);
 padding-right: calc(1em + .25em);
@@ -220,10 +222,19 @@ vertical-align: top;
     background: black !important;
 }
 
-#copyright, #disclaimer {
-    .modal-image {
-    max-width: 90%;
-    }
+:focus-visible {
+    outline: 3px solid var(--clr_mint);
+    outline-offset: 3px;
+}
+
+/* Only read out by screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 

@@ -70,6 +70,10 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--clr_titlefont)
 }
 
+h2 {
+    font-size: 2rem;
+}
+
 #title { /*  has-text-white is-size-1 is-uppercase has-text-weight-bold */
     font-family: var(--titlefont), Arial, Helvetica, sans-serif;
     font-size: 3rem;
@@ -92,10 +96,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 600px) {
-    h1 {
+    h2 {
         font-size: 2.5rem;
-    }
-    h3 {
-        font-size: 1rem;
     }
 }

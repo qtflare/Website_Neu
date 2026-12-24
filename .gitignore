@@ -1,0 +1,9 @@
+# Built by Jekyll, GitHub Pages makes its own copy
+_site/
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+
+# Locally installed gems
+.bundle/
+vendor/
